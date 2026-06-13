@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Inter', system-ui, sans-serif;
+  
+  --color-primary: #0056A3;
+  --color-primary-hover: #004585;
+  --color-secondary: #F3F4F6;
+  --color-secondary-hover: #E5E7EB;
+  
+  --color-bg-base: #FFFFFF;
+  --color-bg-alt: #F9FAFB;
+  
+  --color-text-main: #111827;
+  --color-text-muted: #6B7280;
+  
+  --color-border: #E5E7EB;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-white text-gray-900 antialiased selection:bg-[#0056A3]/20 selection:text-[#0056A3];
+  }
+}
+
+@layer components {
+  /* ── Typography ── */
+  .heading-xl { @apply text-3xl font-bold tracking-tight text-gray-900; }
+  .heading-lg { @apply text-2xl font-bold tracking-tight text-gray-900; }
+  .heading-md { @apply text-xl font-bold text-gray-900; }
+  .heading-sm { @apply text-lg font-bold text-gray-900; }
+  
+  .eyebrow-label {
+    @apply block text-[13px] font-bold text-gray-900 mb-2;
+  }
+
+  /* ── Layout & Surfaces ── */
+  .card {
+    @apply bg-white rounded-lg border border-gray-200 overflow-hidden;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center justify-center font-semibold rounded-md transition-colors duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .btn-md { @apply px-4 py-2 text-sm; }
+  .btn-lg { @apply px-6 py-3 text-base; }
+
+  .btn-primary {
+    @apply bg-[#0056A3] text-white hover:bg-[#004585];
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-gray-700 border border-gray-300 hover:bg-gray-50;
+  }
+  
+  .btn-ghost {
+    @apply bg-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-100;
+  }
+  
+  .btn-danger {
+    @apply bg-red-50 text-red-600 border border-red-100 hover:bg-red-100;
+  }
+
+  /* ── Form Elements ── */
+  .input-group { @apply flex flex-col gap-1.5; }
+  
+  .input {
+    @apply bg-white border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#0056A3] focus:border-[#0056A3] transition-colors;
+  }
+  
+  .input-error {
+    @apply border-red-300 focus:border-red-500 focus:ring-red-500;
+  }
+
+  /* ── Badges & Pills ── */
+  .badge {
+    @apply inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium border cursor-pointer transition-colors;
+  }
+  
+  .badge-outline {
+    @apply bg-white text-gray-700 border-gray-300 hover:bg-gray-50;
+  }
+  
+  .badge-accent {
+    @apply bg-gray-900 text-white border-gray-900;
+  }
+  
+  .badge-status {
+    @apply px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wide border;
+  }
+}
+
+/* ── Utilities & Animations ── */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Page Transitions */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+
+/* Shimmer Loading */
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton {
+  @apply bg-gray-100;
+  background-image: linear-gradient(90deg, #F3F4F6 0%, #FFFFFF 50%, #F3F4F6 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
